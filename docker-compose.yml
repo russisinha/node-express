@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  db:
+    image: mongo:latest
+    container_name: mongodb_container
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongouser # username
+      MONGO_INITDB_ROOT_PASSWORD: pwd123 # password
+      MONGO_INITDB_DATABASE: mydatabase # Optional - db name
+    ports:
+      - "27017:27017" # Maps host port 27017 to container port 27017
+    volumes:
+      - db_data:/var/lib/mongodb/data # Persists data in a named volume
+
+volumes:
+  db_data:

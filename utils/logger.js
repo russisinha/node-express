@@ -1,0 +1,18 @@
+// TODO: Task 10: Add Logging and Global Error Handling
+
+const { createLogger, format, transports } = require('winston');
+
+const logger = createLogger({
+  level: 'info',
+  format: format.combine(
+    format.timestamp(),
+    format.printf(({ timestamp, level, message }) => {
+      return `[${timestamp}] ${level.toUpperCase()}: ${message}`;
+    })
+  ),
+  transports: [
+    new transports.Console()
+  ]
+});
+
+module.exports = logger;
