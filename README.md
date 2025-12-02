@@ -1,20 +1,11 @@
 ## This is a NodeJS Express playgound
 
-`index`: index files with important library usages.
+This project contains users, profile, and project entities with some sample data (from `seed-data` folder). Additional data can be added using the UI in the `public` folder.
 <br/>
-`examples`: sample implementation examples using basic NodeJs features.
+User passwords are hashed using `bcrypt` and stored in db and is compared with the hash when logging back in.
 <br/>
-`server`: sample files for various routing implementions.
-<br>
-<br>
-For file upload
-    
-    curl -X POST http://localhost:3000/upload -F "file=@file.txt"
-
-
-Run `node <filename>` to execute any spefic sample implementation.
-<br>
-<br>
+User permissions are defined by user roles(`admin`/`user`)
+<br/>
 ### Steps to execute:
 #### Configure MongoDB db (Add variables)
 Create .env file and add the following values:
@@ -47,3 +38,18 @@ Add seed data
 
     node seed.js
 
+<br/>
+
+### Sample functionalities
+
+`examples`: sample implementation examples using basic Express features.
+<br/>
+<br>
+For file upload
+    
+    curl -X POST http://localhost:3000/upload -F "file=@file.txt"
+
+
+Run `node <filename>` to execute any spefic sample implementation.
+<br>
+<br>
