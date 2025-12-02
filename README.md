@@ -5,7 +5,6 @@
 `examples`: sample implementation examples using basic NodeJs features.
 <br/>
 `server`: sample files for various routing implementions.
-`static`: Files with static content used in other examples.
 <br>
 <br>
 For file upload
@@ -44,30 +43,7 @@ Stop the container using
 
 
 #### Run DB Operations
-Add task
+Add seed data
 
-    curl -X POST http://localhost:3000/tasks \
-    -H "Content-Type: application/json" \
-    -d '{"title": "Complete homework", "description": "Finish math exercises"}'
+    node seed.js
 
-Get all tasks
-
-    curl -X GET http://localhost:3000/tasks
-
-Get task by id
-
-    curl -X GET http://localhost:3000/tasks/1
-
-Update task
-
-    curl -X PATCH http://localhost:3000/tasks/1 \
-    -H "Content-Type: application/json" \
-    -d '{"status": "Completed"}'
-
-Delete task
-
-    curl -X DELETE http://localhost:3000/tasks/1
-
-Verify data in DB
-
-    su - postgres -c "psql -d <dbName> -c 'SELECT * FROM <tableName>;'"
