@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   db:
@@ -12,7 +11,7 @@ services:
     ports:
       - "27017:27017" # Maps host port 27017 to container port 27017
     volumes:
-      - db_data:/var/lib/mongodb/data # Persists data in a named volume
+      - db_data:/data/db # Persist MongoDB data in the proper data directory
 
 volumes:
   db_data:
