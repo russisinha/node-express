@@ -1,4 +1,4 @@
-// TODO: Task 10: Add Logging and Global Error Handling
+// Add Logging and Global Error Handling
 
 const { createLogger, format, transports } = require('winston');
 

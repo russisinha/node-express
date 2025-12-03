@@ -1,4 +1,4 @@
-// TODO: Task 9: Add middleware for role-based access control
+// Add middleware for role-based access control
 const User = require('../models/user')
 
 const adminOnly = async (req, res, next) => {

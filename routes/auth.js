@@ -1,17 +1,14 @@
 const express = require('express');
-// TODO: Task 6: Add dependencies
 const { body, validationResult } = require('express-validator');
 const bcrypt = require('bcrypt');
 const User = require('../models/user');
-// TODO: Task 7: Add dependencies
 const jwt = require('jsonwebtoken');
-// TODO: Task 8: Add dependencies
 const authMiddleware = require('../middleware/authMiddleware');
 
 const router = express.Router();
 const saltRounds = 10;
 
-// TODO: Task 6: Create a POST /api/auth/register route
+// POST /api/auth/register route
 router.post('/register', [
         body('name').notEmpty().withMessage('name is required'),
         body('email').notEmpty().withMessage('email is required').isEmail().withMessage('invalid required'),
@@ -42,7 +39,7 @@ router.post('/register', [
             res.status(err.status || 500).json({ message: 'server error' })
         }
 })
-// TODO: Task 7: Create a POST /api/auth/login route
+// POST /api/auth/login route
 router.post('/login', [
         body('email').notEmpty().withMessage('email is required').isEmail().withMessage('invalid required'),
         body('password').notEmpty().withMessage('password is required')
@@ -71,7 +68,7 @@ router.post('/login', [
             res.status(err.status || 500).json({ message: 'server error' })
         }
 })
-// TODO: Task 8: Create a GET /api/auth/me route
+// GET /api/auth/me route
 router.get('/me', authMiddleware, async (req, res) => {
     try {
         const user = await User.findById(req.userId)

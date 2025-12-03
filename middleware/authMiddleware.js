@@ -1,4 +1,4 @@
-// TODO: Task 8: Replace by JWT verification logic
+// Add middleware for JWT verification logic
 const jwt = require('jsonwebtoken');
 
 const authMiddleware = (req, res, next) => {

@@ -1,16 +1,13 @@
 const express = require('express');
-// TODO: Task 3: Add dependencies
 const { body, validationResult } = require('express-validator');
 const authMiddleware = require('../middleware/authMiddleware');
 const Project = require('../models/project');
-// TODO: Task 4: Add dependencies
 const upload = require('../middleware/upload');
-// TODO: Task 9: Add dependencies
 const adminOnly = require('../middleware/adminOnly');
 
 const router = express.Router();
 
-// TODO: Task 3: Create a POST /api/projects route
+// POST /api/projects route
 router.post('/', authMiddleware, [
     body('title')
         .trim()
@@ -43,7 +40,7 @@ router.post('/', authMiddleware, [
             res.status(err.status || 500).json({ message: 'server error' })
         }
     })
-// TODO: Task 3: Create a GET /api/projects route
+// GET /api/projects route
 router.get('/', async (req, res) => {
     try {
         const projects = await Project.find().populate('owner', 'name email');
@@ -53,7 +50,7 @@ router.get('/', async (req, res) => {
         res.status(err.status || 500).json({message: 'server error'})
     }
 })
-// TODO: Task 3: Create a GET /api/projects/:id route
+// GET /api/projects/:id route
 router.get('/:id', async (req, res) => {
     try {
         const project = await Profile.findById(req.params.id).populate('owner', 'name email');
@@ -67,7 +64,7 @@ router.get('/:id', async (req, res) => {
         res.status(err.status || 500).json({message: 'server error'})
     }
 })
-// TODO: Task 3: Create a PUT /api/projects/:id route
+// PUT /api/projects/:id route
 router.put('/', authMiddleware, [
         body('repoLink')
             .optional({ checkFalsy: true })
@@ -99,7 +96,7 @@ router.put('/', authMiddleware, [
         }
     }
 )
-// TODO: Task 3: Create a DELETE /api/projects/:id route
+// DELETE /api/projects/:id route
 router.delete('/:id', authMiddleware, async (req, res) => {
     try {
         const existingProject = new Project.findById(req.params.id);
@@ -118,7 +115,7 @@ router.delete('/:id', authMiddleware, async (req, res) => {
         res.status(err.status || 500).json({message: 'server error'})
     }
 })
-// TODO: Task 4: Add a new route for POST /:id/screenshot
+// POST /:id/screenshot
 router.post('/:id/screenshot', authMiddleware, upload.single('screenshot'),
     async (req, res) => {
         try {
@@ -144,7 +141,7 @@ router.post('/:id/screenshot', authMiddleware, upload.single('screenshot'),
         }
     }
 )
-// TODO: Task 5: Create a PUT /api/projects/:id/like route
+// PUT /api/projects/:id/like route
 router.put(':id/like', authMiddleware, async (req, res) => {
     try {
         const project = new Project.findById(req.params.id);
@@ -164,7 +161,7 @@ router.put(':id/like', authMiddleware, async (req, res) => {
         res.status(err.status || 500).json({message: 'server error'})
     }
 })
-// TODO: Task 5: Create a POST /api/projects/:id/comments route
+// POST /api/projects/:id/comments route
 router.put(':id/comments', authMiddleware, async (req, res) => {
     const { text } = req.body;
     if (!text || text.trim() == '') {
@@ -190,7 +187,7 @@ router.put(':id/comments', authMiddleware, async (req, res) => {
         res.status(err.status || 500).json({message: 'server error'})
     }
 })
-// TODO: Task 9: Admin DELETE route
+// Admin DELETE route
 router.delete('/:id/admin', authMiddleware, adminOnly, async (req, res) => {
     try {
         const existingProject = new Project.findByIdAndDelete(req.params.id);

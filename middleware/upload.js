@@ -1,4 +1,4 @@
-// TODO: Task 4: Create and export a multer upload middleware that stores the file in uploads/
+// Add multer upload middleware that stores the file in uploads/
 
 const multer = require('multer');
 const path = require('path');

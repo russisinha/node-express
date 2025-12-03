@@ -1,16 +1,13 @@
 const express = require('express');
-// TODO: Task 1: Add dependencies
 const { body, validationResult } = require('express-validator');
 const authMiddleware = require('../middleware/authMiddleware')
 const Profile = require('../models/profile')
 const User = require('../models/user')
-// TODO: Task 2: Add dependencies
-// TODO: Task 9: Add dependencies
 const adminOnly = require('../middleware/adminOnly')
 
 const router = express.Router();
 
-// TODO: Task 1: Create a POST /api/profiles route
+// POST /api/profiles route
 router.post('/', authMiddleware, [
     body('bio')
         .optional({checkFalsy: true})
@@ -65,7 +62,7 @@ router.post('/', authMiddleware, [
     }
 
 })
-// TODO: Task 2: Create a GET /api/profiles route
+// GET /api/profiles route
 router.get('/', async (req, res) => {
     try {
         const profiles = await Profile.find().populate('user', 'name email role');
@@ -75,7 +72,7 @@ router.get('/', async (req, res) => {
         res.status(err.status || 500).json({message: 'server error'})
     }
 })
-// TODO: Task 2: Create a GET /api/profiles/:userId route
+// GET /api/profiles/:userId route
 router.get('/:userId', async (req, res) => {
     try {
         const userId = req.params.userId
@@ -90,7 +87,7 @@ router.get('/:userId', async (req, res) => {
         res.status(err.status || 500).json({message: 'server error'})
     }
 })
-// TODO: Task 2: Create a DELETE /api/profiles route
+// DELETE /api/profiles route
 router.delete('/', async (req, res) => {
     try {
         const userId = req.userId
@@ -105,7 +102,7 @@ router.delete('/', async (req, res) => {
         res.status(err.status || 500).json({message: 'server error'})
     }
 })
-// TODO: Task 9: Admin DELETE route
+// Admin DELETE route
 router.delete('/:userId/admin', adminOnly, async (req, res) => {
     try {
         const profile = await Profile.findByIdAndDelete(req.params.userId);
